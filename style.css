@@ -1,0 +1,386 @@
+/* ======================================================
+   SMARTBUS – ROYAL GOLD INTELLIGENT BUS REMINDER SYSTEM
+   Luxury Royal Gold Theme
+   Competition-Level Professional Styling
+====================================================== */
+
+/* ===============================
+   ROOT VARIABLES (LIGHT MODE)
+================================ */
+
+:root {
+    --gold: #D4AF37;
+    --dark-gold: #B8962E;
+    --cream: #FFF8E7;
+    --black: #1C1C1C;
+    --light-bg: #faf6e9;
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-gold: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+/* ===============================
+   DARK MODE VARIABLES
+================================ */
+
+body.dark-mode {
+    --light-bg: #111111;
+    --cream: #1c1c1c;
+    --glass-bg: rgba(30, 30, 30, 0.6);
+    --black: #f5f5f5;
+}
+
+/* ===============================
+   GLOBAL RESET
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--light-bg);
+    color: var(--black);
+    transition: all 0.3s ease;
+    min-height: 100vh;
+}
+
+/* ===============================
+   HEADER
+================================ */
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+    color: white;
+    box-shadow: var(--shadow-soft);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.logo-icon {
+    font-size: 24px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.icon-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+}
+
+.icon-btn:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+/* ===============================
+   GOLD BUTTON
+================================ */
+
+.gold-btn {
+    background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: var(--shadow-gold);
+}
+
+.gold-btn:hover {
+    transform: translateY(-3px);
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* ===============================
+   DASHBOARD
+================================ */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+
+.dashboard-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card h3 {
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.highlight-next {
+    border: 2px solid var(--gold);
+}
+
+/* ===============================
+   SEARCH + FILTER
+================================ */
+
+.controls-section {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px 30px 40px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 40px;
+    border-radius: 12px;
+    border: 1px solid var(--gold);
+    outline: none;
+}
+
+.search-box i {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: var(--gold);
+}
+
+.filter-box input {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--gold);
+}
+
+/* ===============================
+   REMINDER CARDS
+================================ */
+
+.reminder-section {
+    padding: 0 40px 40px 40px;
+}
+
+.reminder-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.reminder-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+    transition: 0.3s;
+    position: relative;
+}
+
+.reminder-card:hover {
+    transform: translateY(-5px);
+}
+
+.reminder-card h4 {
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.reminder-info {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.countdown {
+    margin-top: 10px;
+    font-weight: 600;
+    color: var(--dark-gold);
+}
+
+/* ===============================
+   STATUS BADGES
+================================ */
+
+.status-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-upcoming {
+    background: var(--gold);
+    color: white;
+}
+
+.status-completed {
+    background: green;
+    color: white;
+}
+
+.status-arrived {
+    background: crimson;
+    color: white;
+}
+
+/* ===============================
+   MODAL
+================================ */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--cream);
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow-soft);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    cursor: pointer;
+    font-size: 22px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--gold);
+}
+
+/* ===============================
+   STATISTICS
+================================ */
+
+.statistics-section {
+    padding: 40px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+}
+
+.chart-container {
+    max-width: 600px;
+    margin: auto;
+    background: var(--glass-bg);
+    padding: 20px;
+    border-radius: 20px;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+
+.main-footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--gold);
+    color: white;
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .controls-section {
+        flex-direction: column;
+    }
+
+    .dashboard {
+        padding: 20px;
+    }
+
+    .reminder-section {
+        padding: 20px;
+    }
+}

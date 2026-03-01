@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ======================================================
+        SMARTBUS – ROYAL GOLD INTELLIGENT BUS REMINDER SYSTEM
+        Competition-Level Project
+        Author: SmartBus System
+        Technology: HTML + CSS + JavaScript (Offline Supported)
+    ======================================================= -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartBus – Royal Gold Intelligent Bus Reminder</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ======================================================
+    HEADER SECTION
+======================================================= -->
+
+<header class="main-header">
+    <div class="logo-area">
+        <i class="fas fa-bus-alt logo-icon"></i>
+        <h1 class="logo-title">SmartBus</h1>
+    </div>
+
+    <div class="header-actions">
+        <button id="darkModeToggle" class="icon-btn">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <button id="addReminderBtn" class="gold-btn">
+            <i class="fas fa-plus"></i> Add Reminder
+        </button>
+    </div>
+</header>
+
+<!-- ======================================================
+    DASHBOARD SECTION
+======================================================= -->
+
+<section class="dashboard">
+
+    <div class="dashboard-card">
+        <h3>Total Reminders</h3>
+        <p id="totalReminders">0</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Upcoming Buses</h3>
+        <p id="upcomingCount">0</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Completed Trips</h3>
+        <p id="completedCount">0</p>
+    </div>
+
+    <div class="dashboard-card highlight-next">
+        <h3>Next Bus</h3>
+        <p id="nextBusDisplay">No Upcoming Bus</p>
+    </div>
+
+</section>
+
+<!-- ======================================================
+    SEARCH + FILTER SECTION
+======================================================= -->
+
+<section class="controls-section">
+
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search by Passenger, Bus No, From, To...">
+    </div>
+
+    <div class="filter-box">
+        <input type="date" id="filterDate">
+    </div>
+
+</section>
+
+<!-- ======================================================
+    REMINDER CARDS SECTION
+======================================================= -->
+
+<section class="reminder-section">
+    <div id="reminderContainer" class="reminder-container">
+        <!-- Reminder Cards Injected by JS -->
+    </div>
+</section>
+
+<!-- ======================================================
+    STATISTICS SECTION
+======================================================= -->
+
+<section class="statistics-section">
+    <h2 class="section-title">Trip Statistics</h2>
+
+    <div class="chart-container">
+        <canvas id="statisticsChart"></canvas>
+    </div>
+</section>
+
+<!-- ======================================================
+    MODAL POPUP FORM
+======================================================= -->
+
+<div id="reminderModal" class="modal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Bus Reminder</h2>
+            <span class="close-btn" id="closeModal">&times;</span>
+        </div>
+
+        <form id="reminderForm">
+
+            <input type="hidden" id="editIndex">
+
+            <div class="form-group">
+                <label>Passenger Name</label>
+                <input type="text" id="passengerName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Bus Number</label>
+                <input type="text" id="busNumber" required>
+            </div>
+
+            <div class="form-group">
+                <label>Seat Number</label>
+                <input type="text" id="seatNumber" required>
+            </div>
+
+            <div class="form-group">
+                <label>From Location</label>
+                <input type="text" id="fromLocation" required>
+            </div>
+
+            <div class="form-group">
+                <label>To Location</label>
+                <input type="text" id="toLocation" required>
+            </div>
+
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="travelDate" required>
+            </div>
+
+            <div class="form-group">
+                <label>Time</label>
+                <input type="time" id="travelTime" required>
+            </div>
+
+            <div class="form-group">
+                <label>Reminder Before</label>
+                <select id="reminderBefore" required>
+                    <option value="5">5 Minutes Before</option>
+                    <option value="10">10 Minutes Before</option>
+                    <option value="15">15 Minutes Before</option>
+                    <option value="30">30 Minutes Before</option>
+                </select>
+            </div>
+
+            <button type="submit" class="gold-btn full-width">
+                Save Reminder
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<!-- ======================================================
+    AUDIO ALERT
+======================================================= -->
+
+<audio id="alertSound">
+    <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+</audio>
+
+<!-- ======================================================
+    FOOTER
+======================================================= -->
+
+<footer class="main-footer">
+    <p>SmartBus – Royal Gold Intelligent Bus Reminder System © 2026</p>
+</footer>
+
+<!-- ======================================================
+    MAIN SCRIPT
+======================================================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
